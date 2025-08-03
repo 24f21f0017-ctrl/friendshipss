@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friendship Wishes</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f9f0ff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #5d3a9e;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(93, 58, 158, 0.2);
+            width: 90%;
+            max-width: 600px;
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        h1 {
+            color: #7c4dff;
+            margin-bottom: 20px;
+        }
+        
+        .message {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        
+        .image-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .image-gallery img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .image-gallery img:hover {
+            transform: scale(1.05);
+        }
+        
+        .share-btn {
+            background-color: #7c4dff;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background-color 0.3s;
+        }
+        
+        .share-btn:hover {
+            background-color: #5d3a9e;
+        }
+        
+        .signature {
+            font-style: italic;
+            margin-top: 30px;
+            font-size: 16px;
+        }
+        
+        @media (max-width: 500px) {
+            .image-gallery img {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>To My Amazing Friend</h1>
+        
+        <div class="message">
+            <p>Dear Friend,</p>
+            <p>On this special day, I just wanted to take a moment to appreciate our friendship. You bring so much joy and positivity into my life, and I'm truly grateful for you.</p>
+            <p>Through all the laughter, the adventures, and even the tough times, having you by my side has made everything better. Here's to many more memories together!</p>
+        </div>
+        
+        <div class="image-gallery">
+            <img src="https://images.unsplash.com/photo-1527482797697-8795b05a13fe?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Friends laughing">
+            <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Friends at sunset">
+            <img src="https://images.unsplash.com/photo-1542037104857-ffbb0b9155fb?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Friends having fun">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Smiling friends">
+        </div>
+        
+        <p class="message">Thank you for being you! 💜</p>
+        
+        <button class="share-btn" onclick="sharePage()">Share This Wish</button>
+        
+        <p class="signature">With love,<br>Your Friend</p>
+    </div>
+
+    <script>
+        function sharePage() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Friendship Wishes',
+                    text: 'A special friendship message for you!',
+                    url: window.location.href
+                })
+                .then(() => console.log('Shared successfully'))
+                .catch((error) => console.log('Error sharing:', error));
+            } else {
+                // Fallback for browsers that don't support the Web Share API
+                const shareUrl = window.location.href;
+                const tempInput = document.createElement('input');
+                document.body.appendChild(tempInput);
+                tempInput.value = shareUrl;
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                alert('Link copied to clipboard! You can now share it with your friend.');
+            }
+        }
+    </script>
+</body>
+</html>
